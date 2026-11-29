@@ -12,9 +12,9 @@
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
-    "@takazudo/zfb": "7.2.0",
-    "@takazudo/zfb-adapter-cloudflare": "7.2.0",
-    "@takazudo/zfb-runtime": "7.2.0",
+    "@takazudo/zfb": "8.0.0",
+    "@takazudo/zfb-adapter-cloudflare": "8.0.0",
+    "@takazudo/zfb-runtime": "8.0.0",
     "minisearch": "^7.2.0"
   },
   "devDependencies": {
