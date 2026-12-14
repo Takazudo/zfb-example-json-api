@@ -22,7 +22,7 @@
 // Everything PAST the connection is a hard failure: once the host answers,
 // a wrong status, content-type, or body shape exits non-zero.
 
-const DEFAULT_BASE_URL = "https://zfb-example-json-api.takazudomodular.com";
+const DEFAULT_BASE_URL = "https://zfb-example-json-api.zudolab.dev";
 
 // Unique to this site's home page (pages/index.tsx <h1>) — a generic marker
 // would also match the styled 404 page or another example site.
@@ -30,7 +30,7 @@ const CONTENT_MARKER = "Searchable JSON endpoints with a hydrated zudo-react cli
 
 const REQUEST_TIMEOUT_MS = 15_000;
 // Generous enough to ride out a fresh custom-domain attach: CI runs this
-// seconds after `wrangler deploy` creates the route, and Cloudflare needs
+// seconds after `cf deploy --prebuilt --mode production` creates the route, and Cloudflare needs
 // roughly a minute before the edge stops serving error pages for the host.
 const CONNECT_ATTEMPTS = 6;
 const CONNECT_RETRY_MS = 10_000;
@@ -139,7 +139,7 @@ async function request(url) {
 // there is a genuine problem and must never be retried into a skip.
 //
 // A 5xx counts as not-ready here because Cloudflare serves its own error pages
-// from the edge for the minute or so after `wrangler deploy` creates a custom
+// from the edge for the minute or so after `cf deploy --prebuilt --mode production` creates a custom
 // domain — the route and certificate exist before they actually work. Only the
 // ROOT probe is this lenient, and only until it succeeds once.
 //
