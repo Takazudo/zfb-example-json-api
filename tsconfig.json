@@ -19,6 +19,6 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["zfb.config.ts", "pages/**/*", "layouts/**/*", "components/**/*", "lib/**/*"],
+  "include": ["zfb.config.ts", "css.d.ts", "pages/**/*", "layouts/**/*", "components/**/*", "lib/**/*"],
   "exclude": ["node_modules", "dist", ".zfb"]
 }

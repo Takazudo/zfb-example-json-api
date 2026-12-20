@@ -15,6 +15,7 @@ Scripts edit access and Account Settings read access. Alias changes are made sep
 These GitHub Actions secrets are separate from any Worker runtime secret.
 
 ```sh
+mise install
 pnpm install --frozen-lockfile
 pnpm build
 pnpm package:cloudflare

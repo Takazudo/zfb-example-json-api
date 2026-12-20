@@ -16,9 +16,18 @@ This example is a compact SSR/API starter for zfb on Cloudflare Workers Static A
 - `/api/search` builds a module-scope MiniSearch index lazily and returns `indexBuiltAt` plus `indexBuildCount`, so repeated warm-isolate requests can observe index reuse.
 - `/` is a static page with one [zudo-react](https://github.com/Takazudo/zudo-front-builder) island (`components/item-browser.tsx`) that fetches both JSON endpoints.
 
-## zfb 9 Notes
+## Toolchain
 
-This example runs on zfb 9.0.3 (`@takazudo/zfb`, `@takazudo/zfb-runtime` and `@takazudo/zfb-adapter-cloudflare` pinned to the same exact version). Install and build on Node.js 26.15.0 and pnpm 12.29.0 (`engines.node` `>=26.15.0`, `packageManager` `pnpm@12.29.0`).
+Install Node.js 26.13.1 and pnpm 12.26.0 with [mise](https://mise.jdx.dev/) (`mise.toml`). `engines.node` is `>=26.13.1` and `packageManager` is `pnpm@12.26.0`.
+
+```sh
+mise install
+pnpm install
+```
+
+## zfb 10 Notes
+
+This example runs on zfb 10.0.1 (`@takazudo/zfb`, `@takazudo/zfb-runtime` and `@takazudo/zfb-adapter-cloudflare` pinned to the same exact version). zfb 10 writes static output under decoded UTF-8 paths; this demo's routes are ASCII, so `dist/` names stay the same as in zfb 9.
 
 - JSX compiles against the owned runtime (`jsxImportSource: "@takazudo/zfb/zudo-react"`) with HTML attribute spellings (`class`, `charset`) and native `on:event` listeners.
 - The island's setup runs once. State lives in signals; `computed` drives the metrics, page label, disabled buttons and `aria-busy`; `For` renders the keyed result lists, and each card reads its fields through the item signal so a same-key replacement updates in place. The load effect reads `query`, `page` and the refresh token before starting the two fetches, aborts the previous request when it reruns, and ignores late responses.
@@ -27,6 +36,7 @@ This example runs on zfb 9.0.3 (`@takazudo/zfb`, `@takazudo/zfb-runtime` and `@t
 ## Run Locally
 
 ```sh
+mise install
 pnpm install
 pnpm dev
 pnpm build
