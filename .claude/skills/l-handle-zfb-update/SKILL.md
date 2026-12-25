@@ -99,7 +99,7 @@ Flag anything that touches a surface this example uses:
 | Layouts | `layouts/default.tsx` |
 | CSS pipeline (authored CSS; no utilities are used) | `styles/global.css` |
 | Smoke content marker | `scripts/smoke.mjs` `CONTENT_MARKER` must equal the exact `pages/index.tsx` `<h1>` |
-| CLI (`zfb dev/build/preview/check`) | `package.json` scripts, `wrangler.toml` |
+| CLI (`zfb dev/build/preview/check`) | `package.json` scripts, `cloudflare.config.ts` |
 
 Rule: adapt only if this project actually uses the changed feature. Internal zfb
 changes (Rust internals, docs, other frameworks) need no action — note and move on.
@@ -135,7 +135,7 @@ Run `pnpm typecheck` before `pnpm build` — `zfb check` explains attribute/type
 errors far better than a failed build, and a failed build leaves `dist/` empty.
 
 This example declares no Worker bindings. Check the API endpoints with
-`pnpm preview` (or `pnpm exec wrangler dev`) after building, per the README —
+`pnpm preview` after building, per the README —
 `zfb dev` serves the static shell but does not run the Worker request path.
 Always start servers on an explicit free port (`zfb preview --port <port>
 --host 127.0.0.1`) and stop them afterwards.

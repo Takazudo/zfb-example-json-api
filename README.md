@@ -27,7 +27,7 @@ pnpm install
 
 ## zfb 10 Notes
 
-This example runs on zfb 10.0.1 (`@takazudo/zfb`, `@takazudo/zfb-runtime` and `@takazudo/zfb-adapter-cloudflare` pinned to the same exact version). zfb 10 writes static output under decoded UTF-8 paths; this demo's routes are ASCII, so `dist/` names stay the same as in zfb 9.
+This example runs on zfb 10.1.0 (`@takazudo/zfb`, `@takazudo/zfb-runtime` and `@takazudo/zfb-adapter-cloudflare` pinned to the same exact version). zfb 10 writes static output under decoded UTF-8 paths; this demo's routes are ASCII, so `dist/` names stay the same as in zfb 9.
 
 - JSX compiles against the owned runtime (`jsxImportSource: "@takazudo/zfb/zudo-react"`) with HTML attribute spellings (`class`, `charset`) and native `on:event` listeners.
 - The island's setup runs once. State lives in signals; `computed` drives the metrics, page label, disabled buttons and `aria-busy`; `For` renders the keyed result lists, and each card reads its fields through the item signal so a same-key replacement updates in place. The load effect reads `query`, `page` and the refresh token before starting the two fetches, aborts the previous request when it reruns, and ignores late responses.
